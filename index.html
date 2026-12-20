@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogStream 50K — Virtualized Terminal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">▣</span><div><h1>LOGSTREAM <em>50K</em></h1><p>VIRTUALIZED LOG INSPECTOR</p></div></div>
+      <div class="status"><span class="pulse"></span><span id="streamStatus">STREAM LIVE</span><span class="divider">/</span><span>25 LOGS / SEC</span></div>
+    </header>
+
+    <section class="toolbar" aria-label="Log controls">
+      <div class="filters">
+        <label for="levelFilter">LEVEL</label>
+        <select id="levelFilter">
+          <option value="ALL">ALL LEVELS</option><option>INFO</option><option>WARN</option><option>ERROR</option><option>DEBUG</option>
+        </select>
+        <label class="search-label" for="searchInput">SEARCH</label>
+        <input id="searchInput" type="search" placeholder="Search message, source, id…" autocomplete="off">
+      </div>
+      <div class="actions">
+        <button id="prevMatch" class="button secondary" disabled>↑ PREV</button>
+        <button id="nextMatch" class="button secondary" disabled>NEXT ↓</button>
+        <button id="pauseButton" class="button primary">Ⅱ PAUSE STREAM</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div><span class="stat-label">TOTAL LOGS</span><strong id="totalCount">50,000</strong></div>
+      <div><span class="stat-label">FILTERED COUNT</span><strong id="filteredCount">50,000</strong></div>
+      <div><span class="stat-label">RENDERED DOM NODES</span><strong id="domCount">0 / 60</strong></div>
+      <div class="match-stat"><span class="stat-label">MATCHES</span><strong id="matchCount">0</strong></div>
+    </section>
+
+    <section class="terminal-panel">
+      <div class="terminal-head"><div><span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span><span class="terminal-title">production / application.log</span></div><span id="rangeLabel">INITIALIZING…</span></div>
+      <div class="column-head"><span>TIME</span><span>LEVEL</span><span>SOURCE</span><span>MESSAGE</span></div>
+      <div id="viewport" class="viewport" tabindex="0" aria-label="Virtualized log output">
+        <div id="spacer" class="spacer"><div id="rows" class="rows"></div></div>
+      </div>
+      <button id="jumpLatest" class="jump-button" hidden>↓ JUMP TO LATEST</button>
+      <div class="terminal-foot"><span><i class="foot-dot"></i> VIRTUALIZATION ACTIVE</span><span>DOM CAP: 60 ROWS · FIXED ROW HEIGHT</span></div>
+    </section>
+    <footer>LOGSTREAM 50K <span>·</span> VANILLA HTML / CSS / JAVASCRIPT <span>·</span> NO FRAMEWORKS</footer>
+  </main>
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
